@@ -4,7 +4,7 @@ import {check} from './shape.js';
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL, KEY = import.meta.env.VITE_SUPABASE_KEY;
 const COLS = 'id,section,title,description,basis,fields,key_field,keep,data,pos,version,updated_at', CACHE = 'clothes-dashboard-copy', DRAFT = 'clothes-dashboard-draft';
-const NEED = ['s_online', 's_cats', 'm_sell', 'p_range', 'price_points', 'b_price', 'm_fees', 'm_sites', 'ad_brands', 'assumptions', 'budget_split', 'page_words', 'm_words', 'sources', 'page_sources'];
+const NEED = ['s_online', 's_cats', 'm_sell', 'p_range', 'price_points', 'b_price', 'm_fees', 'm_sites', 'ad_brands', 'assumptions', 'plan_inputs', 'fee_sources', 'ship_range', 'corrections', 'budget_split', 'page_words', 'm_words', 'sources', 'page_sources'];
 export const sb = createClient(URL_, KEY, {auth: {storageKey: 'clothes-dashboard-login'}});
 export const T = new Map(), state = {live: false, saved: null, preview: false};
 export const own = () => ['unit', 'own_assumptions', 'own_split', 'own_words'].every((id) => T.has(id));
