@@ -105,3 +105,4 @@
 .mi-svg{width:100%;height:auto;display:block}.mi-svg text{font-size:12px;fill:var(--mut)}.mi-svg .g{stroke:var(--line)}.mi-svg .z{stroke:var(--ink)}.mi-svg .l{fill:none;stroke:var(--men);stroke-width:3}.mi-svg circle{fill:var(--ink)}.mi-svg .neg{fill:var(--bad)}
 .mi-fix section{padding:14px 0;border-top:1px solid var(--line)}.mi-fix dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;margin-top:6px!important}
 @container (max-width:680px){.mi-hb.pm{grid-template-columns:minmax(0,1fr) auto}.mi-hb.pm .y{grid-row:3}.mi-five dl{grid-template-columns:1fr 1fr}.mi-site2{grid-template-columns:minmax(0,1fr)}.mi-four{grid-template-columns:1fr 1fr}.mi-nav{overflow-x:auto;justify-content:flex-start}}
+.mi-gap2{margin-top:16px}#study .mi-more{margin:0 0 14px}#study .mi-more[open] summary{margin-bottom:8px}
