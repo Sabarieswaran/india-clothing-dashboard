@@ -1,0 +1,34 @@
+# Checks the project, builds it and publishes it on GitHub Pages: after every push to main, and twice a week.
+# The timed run also visits the database, so a free project is less likely to be paused.
+name: Publish
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 3 * * 1,4' }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.live.outputs.page_url }}' }
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_HOST_AUTH_METHOD: trust }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env: { PGHOST: localhost, PGPORT: 5432, PGUSER: postgres }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:db
+      - run: npm run build
+      - name: Visit the database
+        run: . ./.env && curl -fsS -X POST "$VITE_SUPABASE_URL/rest/v1/rpc/awake" -H "apikey: $VITE_SUPABASE_KEY" || echo '::warning::The database did not answer. It may be asleep.'
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: live
+        uses: actions/deploy-pages@v4

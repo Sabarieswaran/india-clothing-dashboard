@@ -1,0 +1,692 @@
+{
+ "saved_at": "2026-01-01T00:00:00Z",
+ "datasets": [
+  {
+   "id": "s_online",
+   "section": "Market size",
+   "title": "Online clothing sales",
+   "description": "Made-up numbers for tests.",
+   "basis": "derived",
+   "fields": [
+    {
+     "key": "id",
+     "label": "Group",
+     "type": "text",
+     "choices": [
+      "men",
+      "women",
+      "kids"
+     ],
+     "required": true
+    },
+    {
+     "key": "name",
+     "label": "Name on the page",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "online",
+     "label": "Sold online, ₹ crore",
+     "type": "number",
+     "required": true,
+     "min": 0
+    },
+    {
+     "key": "total",
+     "label": "All sales, shops too, ₹ crore",
+     "type": "number",
+     "min": 0,
+     "extra": true
+    }
+   ],
+   "key_field": "id",
+   "keep": [
+    "women",
+    "men",
+    "kids"
+   ],
+   "data": [
+    {
+     "id": "women",
+     "name": "women",
+     "online": 3,
+     "total": 9
+    },
+    {
+     "id": "men",
+     "name": "men",
+     "online": 2,
+     "total": 9
+    },
+    {
+     "id": "kids",
+     "name": "kids",
+     "online": 1,
+     "total": 9
+    }
+   ],
+   "is_public": true,
+   "pos": 0,
+   "version": 1,
+   "updated_at": "2026-12-31T09:50:20Z"
+  },
+  {
+   "id": "s_cats",
+   "section": "Market size",
+   "title": "Types of clothes and how they sell",
+   "description": "Made-up numbers for tests.",
+   "basis": "industry",
+   "fields": [
+    {
+     "key": "seg",
+     "label": "Group",
+     "type": "text",
+     "choices": [
+      "men",
+      "women",
+      "kids"
+     ],
+     "required": true
+    },
+    {
+     "key": "band",
+     "label": "How it sells",
+     "type": "text",
+     "choices": [
+      {
+       "value": "most",
+       "label": "Sells most"
+      },
+      {
+       "value": "well",
+       "label": "Sells well"
+      },
+      {
+       "value": "less",
+       "label": "Sells less"
+      }
+     ],
+     "required": true
+    },
+    {
+     "key": "name",
+     "label": "Type of clothes",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "rto",
+     "label": "Parcels refused",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "knit",
+     "label": "Knitwear",
+     "type": "number",
+     "choices": [
+      {
+       "value": 1,
+       "label": "Yes"
+      },
+      {
+       "value": 0,
+       "label": "No"
+      }
+     ],
+     "extra": true
+    }
+   ],
+   "key_field": null,
+   "keep": [],
+   "data": [
+    {
+     "seg": "men",
+     "band": "most",
+     "name": "Test tees",
+     "rto": null,
+     "knit": 1
+    }
+   ],
+   "is_public": true,
+   "pos": 1,
+   "version": 1,
+   "updated_at": "2026-12-31T09:50:20Z"
+  },
+  {
+   "id": "assumptions",
+   "section": "Costs and assumptions",
+   "title": "Costs and assumptions",
+   "description": "Made-up numbers for tests.",
+   "basis": "assumption",
+   "fields": [
+    {
+     "key": "id",
+     "label": "Id",
+     "type": "text",
+     "required": true,
+     "fixed": true
+    },
+    {
+     "key": "group",
+     "label": "Group",
+     "type": "text",
+     "required": true,
+     "fixed": true
+    },
+    {
+     "key": "name",
+     "label": "What it is",
+     "type": "text",
+     "required": true,
+     "fixed": true
+    },
+    {
+     "key": "value",
+     "label": "Value",
+     "type": "number",
+     "required": true
+    },
+    {
+     "key": "unit",
+     "label": "Unit",
+     "type": "text",
+     "required": true,
+     "fixed": true
+    },
+    {
+     "key": "basis",
+     "label": "What kind of number",
+     "type": "text",
+     "choices": [
+      "own",
+      "assumption",
+      "projection",
+      "industry",
+      "disclosed",
+      "derived"
+     ],
+     "required": true
+    },
+    {
+     "key": "note",
+     "label": "Note",
+     "type": "text"
+    }
+   ],
+   "key_field": "id",
+   "keep": [
+    "start_money"
+   ],
+   "data": [
+    {
+     "id": "start_money",
+     "group": "Test",
+     "name": "Test money",
+     "value": 5,
+     "unit": "x",
+     "basis": "assumption",
+     "note": "",
+     "min": 1,
+     "max": 9
+    }
+   ],
+   "is_public": true,
+   "pos": 10,
+   "version": 1,
+   "updated_at": "2026-12-31T09:50:20Z"
+  },
+  {
+   "id": "m_fees",
+   "section": "Marketplaces",
+   "title": "Marketplace fees",
+   "description": "Made-up numbers for tests.",
+   "basis": "industry",
+   "fields": [
+    {
+     "key": "name",
+     "label": "Marketplace",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "pct",
+     "label": "Commission up to ₹1,000, %",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 60
+    },
+    {
+     "key": "above",
+     "label": "Commission above ₹1,000, %",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 60
+    },
+    {
+     "key": "coll",
+     "label": "Payment collection fee, %",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 30
+    },
+    {
+     "key": "ship",
+     "label": "Delivery, normal month, ₹",
+     "type": "number",
+     "required": true,
+     "min": 0
+    },
+    {
+     "key": "ship_lo",
+     "label": "Delivery, good month, ₹",
+     "type": "number",
+     "required": true,
+     "min": 0
+    },
+    {
+     "key": "ship_hi",
+     "label": "Delivery, bad month, ₹",
+     "type": "number",
+     "required": true,
+     "min": 0
+    },
+    {
+     "key": "ret",
+     "label": "Cost of one return, ₹",
+     "type": "number",
+     "required": true,
+     "min": 0
+    },
+    {
+     "key": "back",
+     "label": "Returned after delivery, out of 100",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 90
+    },
+    {
+     "key": "rto",
+     "label": "You pay delivery for refused parcels",
+     "type": "number",
+     "choices": [
+      {
+       "value": 1,
+       "label": "Yes"
+      },
+      {
+       "value": 0,
+       "label": "No"
+      }
+     ],
+     "required": true
+    },
+    {
+     "key": "ad",
+     "label": "Adverts, normal month, %",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 90
+    },
+    {
+     "key": "ad_lo",
+     "label": "Adverts, good month, %",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 90
+    },
+    {
+     "key": "ad_hi",
+     "label": "Adverts, bad month, %",
+     "type": "number",
+     "required": true,
+     "min": 0,
+     "max": 90
+    },
+    {
+     "key": "fix",
+     "label": "Fixed fee steps: [price up to, fee]",
+     "type": "list",
+     "required": true
+    },
+    {
+     "key": "text",
+     "label": "Summary",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "sources",
+     "label": "Source ids",
+     "type": "list",
+     "extra": true
+    },
+    {
+     "key": "cust",
+     "label": "Customer pays for delivery",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "send",
+     "label": "Delivery, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "refused",
+     "label": "Refused parcels, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "returned",
+     "label": "Returned parcels, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "sure",
+     "label": "How sure we are",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "comm",
+     "label": "Commission, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "fixed",
+     "label": "Fixed fee, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "collect",
+     "label": "Collection fee, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "advert",
+     "label": "Adverts, in words",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "payout",
+     "label": "When it pays",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "join",
+     "label": "How to join",
+     "type": "text",
+     "extra": true
+    },
+    {
+     "key": "variant",
+     "label": "Special offer row",
+     "type": "number",
+     "extra": true
+    }
+   ],
+   "key_field": "name",
+   "keep": [
+    "Flipkart",
+    "Amazon",
+    "Myntra"
+   ],
+   "data": [
+    {
+     "name": "Flipkart",
+     "pct": 1,
+     "above": 1,
+     "coll": 1,
+     "ship": 1,
+     "ship_lo": 1,
+     "ship_hi": 1,
+     "ret": 1,
+     "back": 1,
+     "rto": 1,
+     "ad": 1,
+     "ad_lo": 1,
+     "ad_hi": 1,
+     "fix": [
+      [
+       9,
+       1
+      ]
+     ],
+     "text": "x",
+     "sources": [
+      [
+       9,
+       1
+      ]
+     ],
+     "cust": "x",
+     "send": "x",
+     "refused": "x",
+     "returned": "x",
+     "sure": "x",
+     "comm": "x",
+     "fixed": "x",
+     "collect": "x",
+     "advert": "x",
+     "payout": "x",
+     "join": "x",
+     "variant": 1
+    },
+    {
+     "name": "Amazon",
+     "pct": 1,
+     "above": 1,
+     "coll": 1,
+     "ship": 1,
+     "ship_lo": 1,
+     "ship_hi": 1,
+     "ret": 1,
+     "back": 1,
+     "rto": 1,
+     "ad": 1,
+     "ad_lo": 1,
+     "ad_hi": 1,
+     "fix": [
+      [
+       9,
+       1
+      ]
+     ],
+     "text": "x",
+     "sources": [
+      [
+       9,
+       1
+      ]
+     ],
+     "cust": "x",
+     "send": "x",
+     "refused": "x",
+     "returned": "x",
+     "sure": "x",
+     "comm": "x",
+     "fixed": "x",
+     "collect": "x",
+     "advert": "x",
+     "payout": "x",
+     "join": "x",
+     "variant": 1
+    },
+    {
+     "name": "Myntra",
+     "pct": 1,
+     "above": 1,
+     "coll": 1,
+     "ship": 1,
+     "ship_lo": 1,
+     "ship_hi": 1,
+     "ret": 1,
+     "back": 1,
+     "rto": 1,
+     "ad": 1,
+     "ad_lo": 1,
+     "ad_hi": 1,
+     "fix": [
+      [
+       9,
+       1
+      ]
+     ],
+     "text": "x",
+     "sources": [
+      [
+       9,
+       1
+      ]
+     ],
+     "cust": "x",
+     "send": "x",
+     "refused": "x",
+     "returned": "x",
+     "sure": "x",
+     "comm": "x",
+     "fixed": "x",
+     "collect": "x",
+     "advert": "x",
+     "payout": "x",
+     "join": "x",
+     "variant": 1
+    }
+   ],
+   "is_public": true,
+   "pos": 7,
+   "version": 1,
+   "updated_at": "2026-12-31T09:50:20Z"
+  },
+  {
+   "id": "sources",
+   "section": "Words and sources",
+   "title": "Sources",
+   "description": "Made-up numbers for tests.",
+   "basis": "disclosed",
+   "fields": [
+    {
+     "key": "id",
+     "label": "Id",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "publisher",
+     "label": "Publisher",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "type": "text",
+     "long": true,
+     "required": true
+    },
+    {
+     "key": "url",
+     "label": "Link",
+     "type": "text",
+     "url": true
+    },
+    {
+     "key": "date",
+     "label": "Date",
+     "type": "text"
+    },
+    {
+     "key": "tier",
+     "label": "Kind of source",
+     "type": "text"
+    }
+   ],
+   "key_field": "id",
+   "keep": [],
+   "data": [
+    {
+     "id": "test",
+     "publisher": "Test",
+     "title": "Test",
+     "url": "https://example.com",
+     "date": "",
+     "tier": "Test"
+    }
+   ],
+   "is_public": true,
+   "pos": 14,
+   "version": 1,
+   "updated_at": "2026-12-31T09:50:20Z"
+  },
+  {
+   "id": "secret_test",
+   "section": "Market size",
+   "title": "Online clothing sales",
+   "description": "Made-up numbers for tests.",
+   "basis": "derived",
+   "fields": [
+    {
+     "key": "id",
+     "label": "Group",
+     "type": "text",
+     "choices": [
+      "men",
+      "women",
+      "kids"
+     ],
+     "required": true
+    },
+    {
+     "key": "name",
+     "label": "Name on the page",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "online",
+     "label": "Sold online, ₹ crore",
+     "type": "number",
+     "required": true,
+     "min": 0
+    },
+    {
+     "key": "total",
+     "label": "All sales, shops too, ₹ crore",
+     "type": "number",
+     "min": 0,
+     "extra": true
+    }
+   ],
+   "key_field": null,
+   "keep": [],
+   "data": [
+    {
+     "id": "men",
+     "name": "x",
+     "online": 1,
+     "total": 1
+    }
+   ],
+   "is_public": false,
+   "pos": 0,
+   "version": 1,
+   "updated_at": "2026-12-31T09:50:20Z"
+  }
+ ]
+}

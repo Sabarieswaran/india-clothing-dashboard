@@ -1,0 +1,11 @@
+node_modules
+dist
+.env.local
+*.private.json
+port.py
+scripts/make_seed.py
+starting-data.json
+my-private-data.json
+older-research.json
+tests/admin.py
+tests/same.py

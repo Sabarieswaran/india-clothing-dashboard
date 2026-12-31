@@ -1,0 +1,9 @@
+/* Only what the page needs outside Claude: a reset and the status line. */
+body{margin:0;background:#fff}
+[hidden]{display:none!important}
+.live{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;margin:0;max-width:min(92vw,620px);padding:10px 16px;border-radius:4px;background:#16213d;color:#fff;font:500 15px/1.4 'Figtree Knit',Figtree,system-ui,sans-serif;text-align:center}
+@media(max-width:700px){.live{bottom:84px}}
+@media print{.live{display:none}}
+.for-ai{margin:0;padding:18px clamp(16px,3.4vw,44px) 40px;font:400 15px/1.5 'Figtree Knit',Figtree,system-ui,sans-serif}.for-ai button{border:0;background:none;padding:6px 0;font:inherit;color:#2d54a0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}@media print{.for-ai{display:none}}
+.gate{max-width:380px;margin:14vh auto 0;padding:0 20px;font:400 16px/1.5 'Figtree Knit',Figtree,system-ui,sans-serif;color:#16213d}.gate form{display:grid;gap:16px;border-top:10px solid #f7cf45;padding-top:24px}.gate h1,.gate p{margin:0}.gate h1{font-size:30px;line-height:1.1;font-weight:650;letter-spacing:-.025em}.gate label{font-size:14px;font-weight:600}.gate input{display:block;box-sizing:border-box;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border:1px solid #8b93a5;border-radius:4px;font:inherit;font-size:16px;font-weight:400}.gate button{min-height:46px;border:0;border-radius:4px;background:#16213d;color:#fff;font:inherit;font-weight:600;cursor:pointer}.gate button:disabled{opacity:.5}.gate :focus-visible{outline:3px solid #2d54a0;outline-offset:2px}.gate .bad{padding:10px 14px;border-radius:4px;background:#f9e3e7;color:#a3243f}
+.for-ai button,.for-ai a{margin-right:22px;color:#2d54a0;text-underline-offset:3px}
