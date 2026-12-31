@@ -1,6 +1,6 @@
 // Headings and notes. **bold** and [[word|Term]] are the only marks allowed, and nothing is ever read as HTML.
 export function build(text) {
-  const out = []; let last = 0;
+  const out = []; let last = 0; text = text.replace(/(T|[Qq]uick)-(?=shirt|dry)/g, '$1\u2011');
   for (const m of text.matchAll(/\*\*(.+?)\*\*|\[\[([^\]|]+)\|([^\]|]+)\]\]/g)) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1] != null) { const b = document.createElement('b'); b.textContent = m[1]; out.push(b); }

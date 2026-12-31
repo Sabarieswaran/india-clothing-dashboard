@@ -23,12 +23,12 @@ const gate = document.getElementById('gate'), say = document.getElementById('log
 async function login() { gate.hidden = false; const f = document.getElementById('login'); f.email.focus();
   await new Promise((done) => f.addEventListener('submit', async (e) => { e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; wrong(''); const {error} = await sb.auth.signInWithPassword({email: f.email.value.trim(), password: f.password.value}); if (error) wrong(plainError(error)); else { try { await start(); f.password.value = ''; done(); } catch (x) { wrong(plainError(x)); await signOut(); } } b.disabled = false; })); }
 if (await signedIn()) { try { await start(); } catch (e) { wrong(plainError(e)); await login(); } } else await login();
-gate.remove(); document.getElementById('mi-top').hidden = false; document.getElementById('foot').hidden = false;
+gate.remove(); document.getElementById('mi-top').hidden = false; document.getElementById('mi-bot').hidden = false; document.getElementById('foot').hidden = false;
 document.getElementById('sign-out').addEventListener('click', async () => { await signOut(); location.assign(location.pathname); });
 const words = () => apply([...T.get('page_words').data, ...(T.get('own_words') || {data: []}).data]), mine = () => document.querySelectorAll('[data-own]').forEach((e) => { e.hidden = !own(); });
 words(); mine();
 await import('./engine.js');
-const app = await import('./app.js'); await import('./market.js');
+const app = await import('./app.js'); await import('./market.js'); await import('./checklist.js'); await import('./home.js');
 app.refresh(); status(); document.documentElement.dataset.ready = '1';
 onChange((ids) => { if (!ids.length) return status(); words(); mine(); app.refresh(); Object.keys(F).forEach((n) => run(n, true)); if (state.live) note('The figures were just updated.'); });
 window.addEventListener('hashchange', () => { const id = location.hash.slice(1) || 'summary'; document.querySelector('.mi-nav [data-nav="' + CSS.escape(id) + '"]')?.click(); });
