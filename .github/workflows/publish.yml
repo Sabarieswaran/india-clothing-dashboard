@@ -27,7 +27,9 @@ jobs:
       - run: npm run test:db
       - run: npm run build
       - name: Visit the database
-        run: . ./.env && curl -fsS -X POST "$VITE_SUPABASE_URL/rest/v1/rpc/awake" -H "apikey: $VITE_SUPABASE_KEY" || echo '::warning::The database did not answer. It may be asleep.'
+        run: |
+          . ./.env
+          curl -fsS -X POST "$VITE_SUPABASE_URL/rest/v1/rpc/awake" -H "apikey: $VITE_SUPABASE_KEY" || echo '::warning::The database did not answer. It may be asleep.'
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: live
