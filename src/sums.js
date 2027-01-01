@@ -57,8 +57,10 @@ export function grow(A, o) {
   let stock = hold(-1), total = -o.setup, owing = stock * o.credit / 30; const rows = [], open = {cash: o.money - o.setup - stock + owing, stock, owing, pieces: stock / G / (avg(0).make / avg(0).kept)};
   for (let m = 0; m < 36; m++) {
     const u = avg(m), pieces = o.sold(m), n = pieces / u.kept, fixed = bills(A, o.fixed, n, o.team), left = n * u.left, profit = left - fixed - (m ? 0 : o.setup), next = hold(m), used = n * (u.make + u.waste) * G, buy = Math.max(0, next - stock + used), owed = n * (u.sales - SG * u.sell) * A.pay_days / 30;
+    /* The same month as money in and out of the bank, with GST where it is paid. What is left after these is the change in the bank. */
+    const was = rows[m - 1] || {owed: 0, owing}, due = n * (u.sales - SG * u.sell), bank = {start: m ? was.cash : open.cash, due, cut: n * u.sales - due, got: due + was.owed - owed, cloth: buy + was.owing - buy * o.credit / 30, ads: n * u.ads * SG, other: n * u.pack * SG + fixed + n * u.gst - (SG - 1) * n * (u.sell + u.ads + u.pack) - (G - 1) * n * (u.make + u.waste)};
     stock = stock - used + buy; total += left - fixed; owing = buy * o.credit / 30;
-    rows.push({m, y: Math.floor(m / 12), pieces, n, paid: n * u.sales, sales: n * u.sale, ads: n * u.ads, make: n * u.make, fixed, left, profit, buy: buy / G, made: buy / G / (u.make / u.kept), stock, owed, owing, total, cash: o.money + total - stock - owed + owing, rate: o.ads(m), per: left / pieces});
+    rows.push({bank, m, y: Math.floor(m / 12), pieces, n, paid: n * u.sales, sales: n * u.sale, ads: n * u.ads, make: n * u.make, fixed, left, profit, buy: buy / G, made: buy / G / (u.make / u.kept), stock, owed, owing, total, cash: o.money + total - stock - owed + owing, rate: o.ads(m), per: left / pieces});
   }
   const years = [0, 1, 2].map((y) => { const r = rows.filter((x) => x.y === y), s = (k) => r.reduce((t, x) => t + x[k], 0), e = r[11]; return {pieces: s('pieces'), orders: s('n'), made: s('made') + (y ? 0 : open.pieces), paid: s('paid'), sales: s('sales'), ads: s('ads'), make: s('make'), fixed: s('fixed'), left: s('left'), profit: s('profit'), cash: e.cash, stock: e.stock, owed: e.owed, owing: e.owing}; });
   const low = rows.reduce((a, b) => b.cash < a.cash ? b : a, {...open, m: -1, owed: 0, total: -o.setup});

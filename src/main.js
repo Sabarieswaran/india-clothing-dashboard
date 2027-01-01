@@ -29,7 +29,7 @@ document.getElementById('sign-out').addEventListener('click', async () => { awai
 const words = () => apply([...T.get('page_words').data, ...(T.get('own_words') || {data: []}).data]), mine = () => document.querySelectorAll('[data-own]').forEach((e) => { e.hidden = !own(); });
 words(); mine();
 await import('./engine.js');
-const app = await import('./app.js'); await import('./market.js'); await import('./checklist.js'); await import('./rivals.js'); await import('./home.js');
+const app = await import('./app.js'); await import('./market.js'); await import('./checklist.js'); await import('./rivals.js'); await import('./round.js'); await import('./home.js');
 app.refresh(); status(); document.documentElement.dataset.ready = '1';
 onChange((ids) => { if (!ids.length) return status(); words(); mine(); app.refresh(); Object.keys(F).forEach((n) => run(n, true)); if (state.live) note('The figures were just updated.'); });
 window.addEventListener('hashchange', () => { const id = location.hash.slice(1) || 'summary'; document.querySelector('.mi-nav [data-nav="' + CSS.escape(id) + '"]')?.click(); });
