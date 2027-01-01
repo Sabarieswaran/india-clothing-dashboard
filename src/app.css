@@ -170,3 +170,4 @@
 @media(max-width:680px){.mi-pm>div{font-size:11px}.mi-pm b{font-size:11px;letter-spacing:-.03em}.mi-story{gap:10px 14px;grid-template-columns:repeat(3,1fr)}.mi-story b{font-size:22px;white-space:nowrap}.mi-money .f{gap:16px!important}.mi-money .mi-sl .t{display:block!important}.mi-money .mi-sl .t b{display:block}}
 .mi-page .lite .cloth{background:var(--blue)}.mi-less.lite .in dd,.mi-less.lite .sum dd{color:inherit}.mi-less.lite .sum{border-color:var(--ink)}.mi-less.lite .sum .mi-pos{color:var(--good)}.mi-less.lite .sum .mi-neg{color:var(--bad)}
 .mi-story+.mi-if{margin:20px 0 0;font-size:16px;color:#e1e4ff;max-width:44em}
+@media(max-width:420px){.mi-side{gap:8px}.mi-side .mi-brand{gap:8px;min-width:0;font-size:15px}.mi-side .mi-wb{padding:0 12px;font-size:14px;white-space:nowrap}}@media(max-width:345px){.mi-side .mi-brand svg{display:none}}

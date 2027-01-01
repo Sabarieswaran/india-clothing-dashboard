@@ -1,4 +1,4 @@
-# Clothing research dashboard
+# Marketplace Planner
 
 A private research page with a login. This repository holds only the code. All figures and words live in Supabase and are sent only after sign-in.
 
