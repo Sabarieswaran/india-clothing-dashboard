@@ -44,9 +44,9 @@ export function fiveYears(A, avg) {
   return {rows, out: out < 0 ? null : out + 1, total, years: [0, 1, 2, 3, 4].map((y) => { const e = rows[y * 12 + 11]; return {y: y + 1, day: sum(y, 'kept') / 365, sales: sum(y, 'sales'), profit: sum(y, 'profit') + (y ? 0 : start), cash: e.cash, stock: e.stock, owed: e.owed, parts: {make: sum(y, 'make'), sell: sum(y, 'sell'), ads: sum(y, 'ads'), gst: sum(y, 'gst') + (y ? 0 : -start - A.o1_setup), fixed: sum(y, 'fixed') + sum(y, 'pack'), setup: y ? 0 : A.o1_setup}}; })};
 }
 
-/* The 36-month plan. o.items = [{w, price, make, ret, big}], o.sites = [[share, fee row]]. */
+/* The 36-month plan. o.items = [{w, price or at(fee row), make, ret, big}], o.sites = [[share, fee row]]. */
 export function plan(A, o) {
-  const avg = (y) => average(A, o.items.flatMap((x) => o.sites.filter(([s]) => s > 0).map(([s, f]) => [x.w * s, f, {price: x.price, make: x.make * o.make[y], ret: Math.max(3, x.ret + +f.extra - o.retCut[y]), adv: o.ads[y], big: x.big}]))), Y = [0, 1, 2].map(avg), rows = [];
+  const avg = (y) => average(A, o.items.flatMap((x) => o.sites.filter(([s]) => s > 0).map(([s, f]) => [x.w * s, f, {price: x.at ? x.at(f) : x.price, make: x.make * o.make[y], ret: Math.max(3, x.ret + +f.extra - o.retCut[y]), adv: o.ads[y], big: x.big}]))), Y = [0, 1, 2].map(avg), rows = [];
   let cash = o.money - o.setup, stock = 0, owed = 0, total = -o.setup; const ramp = [A.plan_ramp1 / 100, A.plan_ramp2 / 100];
   const orders = (m) => { let n = 0; for (let a = 0; a <= m; a++) n += (o.styles(a) - (a ? o.styles(a - 1) : 0)) * o.per * (ramp[m - a] ?? 1); return n; };
   for (let m = 0; m < 36; m++) {

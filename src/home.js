@@ -12,7 +12,7 @@ const SHAPE = {
 };
 const shapeOf = (x) => /pants/i.test(x.name) ? 'track' : /polo/i.test(x.name) ? 'polo' : 'crew', short = (x) => shapeOf(x) === 'track' ? 'Track pants' : shapeOf(x) === 'polo' ? 'Polo' : 'Crew neck';
 const PART = [['make', 'Making'], ['sell', 'Fees and delivery'], ['ad', 'Adverts'], ['gst', 'GST'], ['left', 'Yours']], TOP = 10, LONG = 210;
-const cuts = (p, f, x) => split(lines(order(A, fee(f, 'Flipkart'), siteAt(x, fee(f, 'Flipkart')))), +x.best);
+const cuts = (p, f, x) => { const i = siteAt(x, fee(f, 'Flipkart')); return split(lines(order(A, fee(f, 'Flipkart'), i)), i.price); };
 let made = 0;
 /* The garment's height is the selling price. If the costs are more than the price, the extra hangs below the hem. */
 function garment(x, v, names, from) {
@@ -32,15 +32,15 @@ function garment(x, v, names, from) {
 const H = {k: null, from: null};
 draw('homeTee', ['p_range', 'm_fees'], (el, p, f) => { const L = topFive(p), x = L.find((q) => q.name === H.k) || L[0], v = cuts(p, f, x), [svg, end] = garment(x, v, true, H.from); H.from = end;
   return [h('div', {class: 'mi-seg', role: 'group', 'aria-label': 'Product'}, L.map((q) => h('button', {type: 'button', 'data-hm': q.name, 'aria-pressed': q === x ? 'true' : 'false', on: {click: () => { H.k = q.name; redo('homeTee'); document.querySelector('[data-hm="' + CSS.escape(q.name) + '"]')?.focus({preventScroll: true}); }}}, short(q)))), svg,
-    h('p', {class: 'cap', 'aria-live': 'polite'}, 'Sold at ' + rs(v.price) + ' on Flipkart. ', h('b', {class: v.left < 0 ? 'mi-neg' : 'mi-pos'}, (v.left < 0 ? 'You lose ' : 'You keep ') + rs(Math.abs(v.left))))]; });
+    h('p', {class: 'cap', 'aria-live': 'polite'}, 'Sold at ' + rs(v.price) + ' on Flipkart. ' + (v.price > +x.best ? 'The usual price is ' + rs(+x.best) + '. ' : ''), h('b', {class: v.left < 0 ? 'mi-neg' : 'mi-pos'}, (v.left < 0 ? 'You lose ' : 'You keep ') + rs(Math.abs(v.left))))]; });
 
 /* three years around a zero line */
 function bars(y) { const v = y.map((x) => x.profit), hi = Math.max(0, ...v), lo = Math.max(0, ...v.map((x) => -x)), k = 120 / Math.max(hi, lo, 1), H1 = hi * k + 44, H2 = lo * k + 46;
   return h('div', {class: 'mi-yrs'}, v.map((x, i) => h('div', {}, h('div', {class: 'h', style: 'height:' + H1 + 'px'}, x >= 0 ? [h('b', {class: 'mi-pos'}, '+' + big(x)), h('i', {style: 'height:' + Math.max(4, x * k) + 'px'})] : null), h('div', {class: 'l', style: 'height:' + H2 + 'px'}, x < 0 ? [h('i', {style: 'height:' + Math.max(4, -x * k) + 'px'}), h('b', {class: 'mi-neg'}, big(x))] : null), h('span', {class: 'y'}, 'Year ' + (i + 1))))); }
 const P30 = ['p_range', 'm_fees', 'plan_inputs'];
-draw('homeYears', P30, (el, p, f) => { const q = fresh(), r = run(p, f, q), w = run(p, f, {...q, up: A.plan_way_up, fixed: A.plan_way_fixed});
+draw('homeYears', P30, (el, p, f) => { const q = fresh(), r = run(p, f, q), w = run(p, f, {...q, fixed: A.plan_way_fixed}), x = topFive(p)[0], P = siteAt(x, fee(f, 'Flipkart')).price;
   return [h('div', {class: 'mi-exp'}, bars(r.years), h('div', {}, h('p', {class: 'mi-sum'}, 'Put in ₹' + q.money + ' lakh. After three years you have about ', h('b', {class: r.total < 0 ? 'mi-neg' : 'mi-pos'}, big(r.have[2])), '.'),
-    r.out ? h('p', {class: 'mi-pill say', 'data-m': 'bad'}, 'Your bank balance reaches zero in month ' + r.out + '.') : null, h('p', {class: 'mi-pill say', 'data-m': 'good'}, 'Sell every piece for ₹' + A.plan_way_up + ' more and run it on ' + rs(A.plan_way_fixed) + ' a month, and you have about ' + big(w.have[2]) + '. This needs the same number of orders at the higher price, which is not proven.'))), h('h3', {class: 'mi-gap mi-h3'}, 'The numbers we guessed'), numbers(p, f, q)]; });
+    r.out ? h('p', {class: 'mi-pill say', 'data-m': 'bad'}, 'Your bank balance reaches zero in month ' + r.out + '.') : null, h('p', {class: 'mi-pill say', 'data-m': 'good'}, 'Run it on ' + rs(A.plan_way_fixed) + ' a month, not ' + rs(q.fixed) + ', and you have about ' + big(w.have[2]) + '.'), P > +x.best ? h('p', {class: 'mi-pill say', 'data-m': 'mid'}, 'Both need the crew neck to sell at ' + rs(P) + '. Buyers pay about ' + rs(+x.best) + ' today, so this is not proven.') : null)), h('h3', {class: 'mi-gap mi-h3'}, 'The numbers we guessed'), numbers(p, f, q)]; });
 draw('plYears', P30, (el, p, f) => bars(run(p, f, now()).years));
 
 draw('scThree', ['p_range', 'm_fees'], (el, p, f) => h('div', {class: 'mi-shirt mi-three'}, topFive(p).map((x) => { const v = cuts(p, f, x), [svg] = garment(x, v, false); return h('button', {type: 'button', 'data-nav': 'study', on: {click: () => { M.k = x.name; M.site = 'Flipkart'; }}}, svg, h('span', {class: 'nm'}, short(x) + ', ' + rs(v.price)), h('span', {class: 'am ' + (v.left < 0 ? 'mi-neg' : 'mi-pos')}, sg(v.left))); })));
