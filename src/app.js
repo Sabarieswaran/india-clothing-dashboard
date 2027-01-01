@@ -157,7 +157,7 @@ function kinds(id) { if (!id) return null; const seen = new Set(); document.quer
   const L = [...seen].map((x) => dash.info(x)).filter(Boolean); return L.length ? h('div', {class: 'mi-src'}, 'What kind of numbers are these?', h('dl', {class: 'mi-dr'}, L.flatMap((x) => [h('dt', {}, x.title), h('dd', {}, KIND[x.basis] || x.basis, x.updated ? h('span', {class: 'sm'}, 'Updated ' + x.updated) : null)]), id === 'o1' || id === 'o2' || id === 'summary' || id === 'plan' ? [h('dt', {}, 'Results for year 1 to year 5'), h('dd', {}, KIND.projection)] : null)) : null; }
 
 /* ---------- navigation ---------- */
-const PAGES = ['summary', 'check', 'scope', 'study', 'plan', 'o2'];
+const PAGES = ['summary', 'check', 'scope', 'rivals', 'study', 'plan', 'o2'];
 const MORE = document.querySelector('.mi-bot [data-more]');
 function show(id, first) { S.page = id; const edit = document.getElementById('edit-link'); if (edit) edit.hidden = id === 'summary'; PAGES.forEach((p) => document.querySelectorAll('.mi-page[id="' + p + '"]').forEach((e) => { e.hidden = p !== id; }));
   let main = false; document.querySelectorAll('.mi-nav [data-nav], .mi-bot [data-nav]').forEach((b) => { if (b.dataset.nav === id) { b.setAttribute('aria-current', 'page'); main ||= !!b.closest('.mi-bot'); } else b.removeAttribute('aria-current'); });
