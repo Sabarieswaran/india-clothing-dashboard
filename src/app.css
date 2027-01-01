@@ -62,8 +62,6 @@
 @container (min-width:900px){.mi-exp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}.mi-exp .mi-sum{margin-top:0!important}}
 /* a number against its limit */
 .mi-lim{display:grid;gap:44px}.mi-lim h3{font-size:22px}.mi-lim .tr{position:relative;height:18px;border-radius:9px;margin:54px 0 38px;display:flex;overflow:visible;gap:3px}.mi-lim .tr>i{display:block;height:100%}.mi-lim .tr>.ok{background:var(--left);border-radius:9px 0 0 9px}.mi-lim .tr>.no{background:#efa9ba;flex:1;border-radius:0 9px 9px 0}.mi-lim .at{position:absolute;top:-9px;width:6px;height:36px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 3px #fff}.mi-lim .t1,.mi-lim .t2{position:absolute;white-space:nowrap;font-weight:700;transform:translateX(var(--s,-50%))}.mi-lim .t1{bottom:32px}.mi-lim .t2{top:26px;font-weight:500;color:var(--mut);font-size:16px}
-/* products against marketplaces */
-.mi-mx{width:100%;border-collapse:separate;border-spacing:5px;margin:0 -5px;table-layout:fixed}.mi-mx th{font-size:16px;font-weight:600;text-align:center;padding:4px 0;color:inherit}.mi-mx th:first-child{text-align:left;width:29%;line-height:1.2}.mi-mx td{padding:0}.mi-mx button{width:100%;min-height:66px;border:0;border-radius:14px;font-size:clamp(18px,2.4cqi,27px);font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:transform .15s}.mi-mx button:active{transform:scale(.96)}.mi-mx .up{background:#46dd9d;color:#06301f}.mi-mx .dn{background:var(--deep);color:#ffc0cd}.mi-mx .dn:hover{background:#10166f}.mi-mx .up:hover{background:#6de9b5}
 
 /* one price cut into its costs */
 .c-make{background:var(--make)}.c-sell{background:var(--sell)}.c-ad{background:var(--ad)}.c-gst{background:var(--gst)}.c-left{background:var(--left)}
@@ -112,7 +110,6 @@
 .mi-fbar>div{display:flex;gap:10px 18px;min-width:0}.mi-fbar .f{flex:0 1 640px}.mi-fbar .r{gap:8px 30px}.mi-fbar .r b{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;margin-left:4px}
 .mi-pick{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;font-size:15px}.mi select{flex:1;min-width:0;width:100%;height:46px;font:inherit;font-size:17px;font-weight:600;border:0;border-radius:12px;background:#fff;color:var(--ink);padding:0 10px}
 #study .mi-calc .out{top:158px}#study .mi-q{scroll-margin-top:168px}#study .mi-more{margin:0 0 18px}#study .mi-more[open]>summary{margin-bottom:10px}
-.mi-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mi-four>div{background:#fff;border-radius:12px;padding:10px 6px;text-align:center;font-size:15px}.mi-four>div.on{box-shadow:inset 0 0 0 3px var(--ink)}.mi-four>div b{display:block;font-size:21px}
 .mi-ln>div{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 62px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.mi-ln i{display:block;height:12px;background:var(--make);border-radius:4px}.mi-ln div>b:last-child{text-align:right}.mi-ln .sm{font-size:14px}.mi-ln .sum{border-top:2px solid var(--ink)}
 .mi-yl{padding-left:20px}.mi-yl li{margin-bottom:9px;line-height:1.45}
 .mi-ev{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.mi-ev section{border-top:1px solid var(--line);padding:18px 0}.mi-ev .v{display:block;font-size:21px;margin:5px 0;line-height:1.25}.mi-ev p+p{margin-top:5px}#st-fees>div>.say{display:inline-block;margin:0 0 18px}
@@ -148,7 +145,7 @@
 .mi-wg dl>div{grid-template-columns:108px minmax(0,1fr)}.mi-drawer-in{padding:22px 20px 48px}
 .mi-drawer.mi-sheet{margin:auto 0 0;width:100vw;height:auto;border-radius:24px 24px 0 0}
 .mi-fbar{padding-block:9px 10px;gap:8px}.mi-fbar>div{width:100%;gap:10px}.mi-fbar .f{flex:1 1 100%}.mi-fbar .r{justify-content:space-between;font-size:14px}.mi-fbar .r b{display:block;font-size:24px;line-height:1.1;margin:0}.mi-pick span{display:none}.mi-pick:last-child{flex:0 0 36%}.mi-pick select{height:44px;font-size:16px}#study .mi-q{scroll-margin-top:140px}
-.mi-four{grid-template-columns:1fr 1fr}.mi-mx{border-spacing:4px;margin:0 -4px;width:calc(100% + 8px)}.mi-mx th{font-size:13.5px}.mi-mx th:first-child{width:25%}.mi-mx button{min-height:60px;border-radius:11px;padding:0}.mi-ck dl{grid-template-columns:minmax(0,1fr);padding:2px 0 24px 50px}
+.mi-ck dl{grid-template-columns:minmax(0,1fr);padding:2px 0 24px 50px}
 .mi-three .nm{font-size:15px}.mi-hero .mi-acts{flex-wrap:nowrap;gap:8px}.mi-hero .mi-acts button{flex:1;padding:8px 10px;font-size:16.500px!important}.mi-lim .t1,.mi-lim .t2{font-size:15px}}
 @supports (view-transition-name:a){::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}}
 @media(prefers-reduced-motion:reduce){.mi *,.mi-bot *{transition:none!important}}

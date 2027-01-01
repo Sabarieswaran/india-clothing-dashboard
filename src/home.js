@@ -1,7 +1,7 @@
-// The pictures that carry the answers: the garment cut into its costs, three years as bars, a number against its limit, and products against marketplaces.
+// The pictures that carry the answers: the garment cut into its costs, three years as bars, and a number against its limit.
 import {h, draw, redo, rs, pill, fee, siteAt, topFive, split, lines, A} from './app.js';
 import {order, limit} from './sums.js';
-import {M, FOUR, big, sg, left, fresh, run, studyAll, turning} from './market.js';
+import {M, big, sg, fresh, run, turning} from './market.js';
 const NS = 'http://www.w3.org/2000/svg', s = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const x in a) if (a[x] != null) e.setAttribute(x, a[x]); e.append(...k); return e; };
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Shapes are drawn in a 200 by 226 box. Each has an outline, seams, and the part of its height that the bands fill. */
@@ -48,6 +48,4 @@ const scale = (name, now, lim, lo, hi, a, b, text) => { const at = (v) => Math.m
 draw('homeLimits', ['p_range', 'm_fees', 'ship_range'], (el, p, f, r) => { const x = topFive(p)[0], F = fee(f, 'Flipkart'), mm = limit(A, F, siteAt(x, F), 'make', 600), {zero} = turning(p, f), top = Math.max(...r.map((q) => +q.ship));
   return h('div', {class: 'mi-lim'}, mm && scale('Making one crew neck', +x.make, mm, +x.lo, +x.hi, 'Our guess ' + rs(+x.make), 'No loss up to ' + rs(mm), 'Your cousin’s written price settles this one.'), zero && scale('Flipkart delivery for one parcel', +F.ship, zero, 0, top, 'We use ' + rs(+F.ship), 'Loss from ' + rs(zero), 'The rate card in your Flipkart seller login settles this one. The limit is for the average of the three products.')); });
 
-/* products against marketplaces. A tap picks both and opens the sliders */
-draw('stMatrix', ['p_range', 'm_fees'], (el, p, f) => h('table', {class: 'mi-mx'}, h('thead', {}, h('tr', {}, ['', ...FOUR].map((t) => h('th', {scope: 'col'}, t)))), h('tbody', {}, topFive(p).map((x) => h('tr', {}, h('th', {scope: 'row'}, short(x), h('span', {class: 'sm'}, rs(+x.best))), FOUR.map((n) => { const v = left(x, fee(f, n)); return h('td', {}, h('button', {type: 'button', class: v < 0 ? 'dn' : 'up', 'aria-label': short(x) + ' on ' + n + ': ' + (v < 0 ? 'lose ' : 'keep ') + rs(Math.abs(v)) + '. Open the sliders', on: {click: () => { M.k = x.name; M.site = n; studyAll(); document.getElementById('st-try').scrollIntoView({block: 'start', behavior: calm() ? 'auto' : 'smooth'}); }}}, sg(v))); }))))));
 draw('scThree', ['p_range', 'm_fees'], (el, p, f) => h('div', {class: 'mi-shirt mi-three'}, topFive(p).map((x) => { const v = cuts(p, f, x), [svg] = garment(x, v, false); return h('button', {type: 'button', 'data-nav': 'study', on: {click: () => { M.k = x.name; M.site = 'Flipkart'; }}}, svg, h('span', {class: 'nm'}, short(x) + ', ' + rs(v.price)), h('span', {class: 'am ' + (v.left < 0 ? 'mi-neg' : 'mi-pos')}, sg(v.left))); })));
