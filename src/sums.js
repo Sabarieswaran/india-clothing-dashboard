@@ -44,8 +44,8 @@ export function fiveYears(A, avg) {
   return {rows, out: out < 0 ? null : out + 1, total, years: [0, 1, 2, 3, 4].map((y) => { const e = rows[y * 12 + 11]; return {y: y + 1, day: sum(y, 'kept') / 365, sales: sum(y, 'sales'), profit: sum(y, 'profit') + (y ? 0 : start), cash: e.cash, stock: e.stock, owed: e.owed, parts: {make: sum(y, 'make'), sell: sum(y, 'sell'), ads: sum(y, 'ads'), gst: sum(y, 'gst') + (y ? 0 : -start - A.o1_setup), fixed: sum(y, 'fixed') + sum(y, 'pack'), setup: y ? 0 : A.o1_setup}}; })};
 }
 
-/* What a month costs besides the clothes: the running cost, one more helper for each batch of orders, and a manager. */
-export const bills = (A, fixed, n) => fixed + Math.max(0, Math.ceil(n / A.plan_pack_each) - 1) * A.helper_pay + (n > A.plan_manager_at ? A.plan_manager : 0);
+/* What a month costs besides the clothes. With a team, one more helper for each batch of orders, and a manager. */
+export const bills = (A, fixed, n, team) => fixed + (team ? Math.max(0, Math.ceil(n / A.plan_pack_each) - 1) * A.helper_pay + (n > A.plan_manager_at ? A.plan_manager : 0) : 0);
 
 /* Month by month for three years, led by pieces sold (orders the customer keeps). Money from sales buys the next clothes.
    o.sold(m), o.ads(m) and o.ret(m) are for month m, from 0. o.make is the rise for each year. Clothes are counted at making cost with GST. */
@@ -56,7 +56,7 @@ export function grow(A, o) {
   const hold = (m) => { const u = avg(m + 1), k = o.sold(m + 1), now = m < 0 ? 0 : o.sold(m) / avg(m).kept * (1 - avg(m).kept) * A.days_out / 30; return (k * o.days / 30 + now) * u.make / u.kept * G; };
   let stock = hold(-1), total = -o.setup, owing = stock * o.credit / 30; const rows = [], open = {cash: o.money - o.setup - stock + owing, stock, owing, pieces: stock / G / (avg(0).make / avg(0).kept)};
   for (let m = 0; m < 36; m++) {
-    const u = avg(m), pieces = o.sold(m), n = pieces / u.kept, fixed = bills(A, o.fixed, n), left = n * u.left, profit = left - fixed - (m ? 0 : o.setup), next = hold(m), used = n * (u.make + u.waste) * G, buy = Math.max(0, next - stock + used), owed = n * (u.sales - SG * u.sell) * A.pay_days / 30;
+    const u = avg(m), pieces = o.sold(m), n = pieces / u.kept, fixed = bills(A, o.fixed, n, o.team), left = n * u.left, profit = left - fixed - (m ? 0 : o.setup), next = hold(m), used = n * (u.make + u.waste) * G, buy = Math.max(0, next - stock + used), owed = n * (u.sales - SG * u.sell) * A.pay_days / 30;
     stock = stock - used + buy; total += left - fixed; owing = buy * o.credit / 30;
     rows.push({m, y: Math.floor(m / 12), pieces, n, paid: n * u.sales, sales: n * u.sale, ads: n * u.ads, make: n * u.make, fixed, left, profit, buy: buy / G, made: buy / G / (u.make / u.kept), stock, owed, owing, total, cash: o.money + total - stock - owed + owing, rate: o.ads(m), per: left / pieces});
   }

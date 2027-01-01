@@ -1,7 +1,7 @@
 // The pictures that carry the answers: the garment cut into its costs, three years as bars, and a number against its limit.
 import {h, draw, redo, rs, n0, pill, fee, siteAt, topFive, split, lines, A} from './app.js';
 import {order} from './sums.js';
-import {M, big, sg, fresh, run, numbers, lakh, bad} from './market.js';
+import {M, big, sg, fresh, run, numbers, lakh, bad, endOf} from './market.js';
 const NS = 'http://www.w3.org/2000/svg', s = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const x in a) if (a[x] != null) e.setAttribute(x, a[x]); e.append(...k); return e; };
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Shapes are drawn in a 200 by 226 box. Each has an outline, seams, and the part of its height that the bands fill. */
@@ -39,8 +39,8 @@ function bars(y) { const v = y.map((x) => x.profit), hi = Math.max(0, ...v), lo 
   return h('div', {class: 'mi-yrs'}, v.map((x, i) => h('div', {}, h('div', {class: 'h', style: 'height:' + H1 + 'px'}, x >= 0 ? [h('b', {class: 'mi-pos'}, '+' + big(x)), h('i', {style: 'height:' + Math.max(4, x * k) + 'px'})] : null), h('div', {class: 'l', style: 'height:' + H2 + 'px'}, x < 0 ? [h('i', {style: 'height:' + Math.max(4, -x * k) + 'px'}), h('b', {class: 'mi-neg'}, big(x))] : null), h('span', {class: 'y'}, 'Year ' + (i + 1))))); }
 const P30 = ['p_range', 'm_fees', 'plan_inputs'];
 draw('homeYears', P30, (el, p, f) => { const q = fresh(), r = run(p, f, q), w = run(p, f, {...q, ...bad.ads(q)});
-  return [h('div', {class: 'mi-exp'}, bars(r.years), h('div', {}, h('p', {class: 'mi-sum'}, 'Put in ' + lakh(q.money) + ' and grow to ' + n0(q.pieces) + ' pieces a month by month ' + q.by + '. You sell ', h('b', {}, n0(r.pieces) + ' pieces'), ' in three years.'),
+  return [h('div', {class: 'mi-exp'}, bars(r.years), h('div', {}, h('p', {class: 'mi-sum'}, 'Put in ' + lakh(q.money) + ' and grow to ' + n0(q.pieces) + ' pieces a month in year 1, ' + n0(endOf(q)[1]) + ' in year 2 and ' + n0(endOf(q)[2]) + ' in year 3. You sell ', h('b', {}, n0(r.pieces) + ' pieces'), ' in three years.'),
     h('p', {class: 'mi-pill say', 'data-m': r.low.cash < 0 ? 'mid' : 'good'}, r.low.cash < 0 ? 'Your bank needs ' + big(-r.low.cash) + ' more in month ' + (r.low.m + 1) + '.' : 'Your bank never goes below ' + big(r.low.cash) + '.'),
-    h('p', {class: 'mi-pill say', 'data-m': 'bad'}, 'This works only if adverts fall to ' + rs(q.adsEnd) + ' of every ₹100 of orders. If they stay at ' + rs(A.plan_bad_ads) + ', three years ' + (w.total < 0 ? 'lose ' : 'earn ') + big(Math.abs(w.total)) + '.'))), h('h3', {class: 'mi-gap mi-h3'}, 'The numbers we guessed'), numbers(p, f, q)]; });
+    h('p', {class: 'mi-pill say', 'data-m': 'bad'}, 'This works only if adverts fall to ' + rs(q.adsEnd) + ' of every ₹100 of orders. If they stay at ' + rs(A.plan_bad_ads) + ', three years ' + (w.total < 0 ? 'lose ' : 'earn ') + big(Math.abs(w.total)) + (w.low.cash < 0 ? ', and your bank runs short by ' + big(-w.low.cash) : '') + '.'))), h('h3', {class: 'mi-gap mi-h3'}, 'The numbers we guessed'), numbers(p, f, q)]; });
 
 draw('scThree', ['p_range', 'm_fees'], (el, p, f) => h('div', {class: 'mi-shirt mi-three'}, topFive(p).map((x) => { const v = cuts(p, f, x), [svg] = garment(x, v, false); return h('button', {type: 'button', 'data-nav': 'study', on: {click: () => { M.k = x.name; M.site = 'Flipkart'; }}}, svg, h('span', {class: 'nm'}, short(x) + ', ' + rs(v.price)), h('span', {class: 'am ' + (v.left < 0 ? 'mi-neg' : 'mi-pos')}, sg(v.left))); })));
