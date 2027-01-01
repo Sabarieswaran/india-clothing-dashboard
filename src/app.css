@@ -180,3 +180,4 @@
 .mi-rvb{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:14px}.mi-rvb section{border-top:2px solid var(--ink);padding:18px 0 26px}.mi-rvb h3{display:flex;justify-content:space-between;font-size:22px}
 @media(max-width:1100px){#rivals .mi-q{scroll-margin-top:110px}}
 @media(max-width:700px){.mi-rvf .f .mi-pick,.mi-rvf .f .mi-pick:last-child{flex:1 1 0}.mi-rvf .f{gap:6px!important}.mi-rvf select{padding:0 4px 0 8px;font-size:15px!important}.mi-rv .row{grid-template-columns:minmax(0,1fr) auto}.mi-rv .t{grid-column:1/-1;grid-row:2}.mi-rvi li{grid-template-columns:minmax(0,1fr) auto}.mi-rvi .w{grid-column:1/-1}.mi-two2,.mi-rvb{grid-template-columns:minmax(0,1fr)}}
+.mi .mi-rv .own{color:var(--ink,#111439);font-weight:600}
