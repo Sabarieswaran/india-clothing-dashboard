@@ -1,6 +1,7 @@
 import {T, state, start, onChange, own, sb, signedIn, signOut, plainError} from './store.js';
 import {plain} from './plain.js';
 import {apply} from './words.js';
+import './slide.js';
 
 /* The small drawing layer the page was written for: draw(name, fn) fills every visible [data-draw=name]. */
 const F = {}, seen = (e) => !e.closest('[hidden]'), day = (s) => new Date(s).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'});
