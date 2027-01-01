@@ -2,6 +2,8 @@
 import {h, draw, redo, rs, n0, pill, fee, opens, topFive} from './app.js';
 const SITES = [['flipkart', 'Flipkart'], ['amazon', 'Amazon'], ['myntra', 'Myntra'], ['ajio', 'AJIO']], KINDS = [['crew', 'Crew neck'], ['polo', 'Polo'], ['track', 'Track pants']], GROUPS = [['all', 'All brands'], ['big', 'Big brands'], ['small', 'Smaller brands']];
 const Q = {market: 'flipkart', product: 'crew', group: 'all', more: false}, NONE = 'Not found yet', name = (L, v) => L.find((x) => x[0] === v)[1], where = () => name(KINDS, Q.product).toLowerCase() + ' on ' + name(SITES, Q.market);
+/* Used by the search: open this page on one marketplace, product and group. */
+export const seek = (o) => { Object.assign(Q, {group: 'all', more: false}, o); all(); };
 const num = (v) => v != null && v !== '' && Number.isFinite(+v), all = () => redo('rvTop', 'rvBar', 'rvSay', 'rvPrice', 'rvItems', 'rvLook', 'rvBad');
 const inGroup = (b) => (x) => { const y = b.find((z) => z.id === x.brand); return y && (Q.group === 'all' || y.group === Q.group); }, here = (x) => x.market === Q.market && x.product === Q.product, brand = (b, id) => b.find((x) => x.id === id).name;
 const middle = (L) => { const s = L.slice().sort((a, b) => a - b), n = s.length; return n ? Math.round(n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; }, ONE = (x) => +x.prices_read === 1, mids = (b, c) => c.filter(here).filter(inGroup(b)).filter((x) => num(x.price_mid) && !ONE(x)).map((x) => +x.price_mid), FEW = 3;
