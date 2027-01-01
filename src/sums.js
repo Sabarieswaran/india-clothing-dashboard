@@ -6,7 +6,7 @@ export const refusedShare = (A, f) => (+f.cod * A.cod_refuse + (100 - f.cod) * A
 /* One order the customer keeps, carrying its share of the refused and returned ones. All lines add up to the price. */
 export function order(A, f, i) {
   const p = +i.price, m = +i.make, refused = i.refused == null ? refusedShare(A, f) : i.refused / 100, q = i.ret / 100, kept = (1 - refused) * (1 - q), back = q / (1 - q), pays = +f.rto, twice = pays && +f.rback;
-  const ship = +(i.ship ?? (+i.big ? f.ship_big : f.ship)), rate = +(i.comm ?? (p > +f.split ? f.above : f.pct)), sale = p / (1 + A.gst / 100), G = A.gst / 100, SG = A.service_gst / 100;
+  const ship = +(i.ship ?? (+i.big ? f.ship_big : f.ship)), rate = +(i.comm ?? (p > +f.split ? i.above ?? f.above : f.pct)), sale = p / (1 + A.gst / 100), G = A.gst / 100, SG = A.service_gst / 100;
   const pack = A.pack / kept, delivery = pays ? ship / kept : ship / (1 - q), again = twice ? refused * ship / kept : 0, returnFee = back * f.ret, spoil = back * A.spoil / 100 * m + refused / kept * A.refused_spoil / 100 * m;
   const commission = p * rate / 100, fees = step(f, p) + p * f.coll / 100, ads = p * (i.adv ?? f.ad) / 100 / kept, unsold = m * (i.dead ?? A.unsold) / 100;
   const gstLoss = Math.max(0, G * m + SG * (pack + delivery + again + returnFee + commission + fees + ads) - (p - sale));
@@ -15,6 +15,8 @@ export function order(A, f, i) {
 }
 /* The lowest price, in ₹1 steps, that does not lose money. */
 export function breakEven(A, f, i) { for (let p = 150; p <= 2500; p++) if (order(A, f, {...i, price: p}).left >= 0) return p; return null; }
+/* Prices above the lowest good one that still lose, because a fee goes up in a step. Gives [[from, to]]. */
+export function gaps(A, f, i, from, to = 1500) { const L = []; let a = null; for (let p = from; p <= to; p++) { const bad = order(A, f, {...i, price: p}).left < 0; if (bad && a == null) a = p; if (!bad && a != null) { L.push([a, p - 1]); a = null; } } if (a != null) L.push([a, to]); return L; }
 /* The highest whole number for one input that still does not lose money. */
 export function limit(A, f, i, key, top) { for (let v = top; v >= 0; v--) if (order(A, f, {...i, [key]: v}).left >= 0) return v; return null; }
 

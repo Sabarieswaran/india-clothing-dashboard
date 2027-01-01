@@ -66,7 +66,7 @@ function srcList(ids, sources) {
 const fee = (f, n) => f.find((x) => x.name === n);
 /* One order the customer keeps. The sum itself is in sums.js, and every tab uses it. */
 const retAt = (x, f) => { const r = x.ret == null ? A.ret_usual : +x.ret; return r + (r > 5 ? +f.extra : 0); };
-const siteAt = (x, f, o = {}) => { const price = o.price ?? Math.round(+x.best * f.cut / 100); return {price, make: +x.make, ret: retAt(x, f), big: x.big, comm: price > 1000 && f.name === 'Amazon' && x.am ? +x.am : undefined, ...o}; };
+const siteAt = (x, f, o = {}) => { const price = o.price ?? Math.round(+x.best * f.cut / 100); return {price, make: +x.make, ret: retAt(x, f), big: x.big, above: f.name === 'Amazon' && x.am ? +x.am : undefined, ...o}; };
 const lines = (u) => ({...u, sell: u.pack + u.delivery + u.commission + u.fees + u.returns, ad: u.ads, tax: u.gst + u.gstLoss, dead: u.unsold});
 const PAIR = (d) => [d.unit.find((x) => x.product === 'Crew neck'), d.unit.find((x) => x.product === 'Polo')], polo = (d) => { const [c, p] = PAIR(d); return +p.units / (+c.units + +p.units); }, avgP = (d) => { const [c, p] = PAIR(d); return +c.price * (1 - polo(d)) + +p.price * polo(d); };
 const mid = (r) => +r.make;
@@ -115,7 +115,7 @@ const future = (id) => (el, ...r) => { const d = D3(...r), N = years(d, id), L =
   const cells = N.map((y) => { const s = L1(y.sales), p = L1(y.profit), q = y.parts.map((x) => L1(x[1])), g = y.parts.findIndex((x) => x[0] === 'GST'); q[g] += s - p - d3.sum(q); return {s, p, q}; });
   return T(['', ...SHOW.map((i) => '>Year ' + (i + 1))], [R(id === 'o2' ? 'Tees sold a day' : 'Orders kept a day', (i) => n0(N[i].day), 'mi-soft'), R('Sales', (i) => lk(cells[i].s), 'mi-tot'), ...N[0].parts.map(([n], j) => R(n, (i) => cells[i].q[j] ? lk(-cells[i].q[j]) : '₹0')), R('Profit or loss', (i) => col(cells[i].p, lk(cells[i].p)), 'mi-tot'), R('If you sell only half', (i) => col(L[i].profit, lk(L1(L[i].profit))), 'mi-soft')].filter(Boolean), 'mi-yt'); };
 ['o1', 'o2'].forEach((id) => draw(id + 'Years', id === 'o2' ? DO : DS, future(id)));
-['o1', 'p30', 'o2'].forEach((id) => draw(id + 'Split', [id === 'o2' ? 'own_split' : 'budget_split'], (el, r) => { const L = r.filter((x) => x.plan === id), sum = Math.round(d3.sum(L, (x) => +x.lakh) * 10) / 10; return T(['Where the first ₹' + sum + ' lakh goes', '>Amount'], [...L.map((x) => h('tr', {}, td([x.name, x.note ? h('span', {class: 'sm'}, x.note) : null]), td('₹' + +x.lakh + ' lakh', 1))), h('tr', {class: 'mi-tot'}, td(h('b', {}, 'Total')), td(h('b', {}, '₹' + sum + ' lakh'), 1))]); }));
+['o1', 'o2'].forEach((id) => draw(id + 'Split', [id === 'o2' ? 'own_split' : 'budget_split'], (el, r) => { const L = r.filter((x) => x.plan === id), sum = Math.round(d3.sum(L, (x) => +x.lakh) * 10) / 10; return T(['Where the first ₹' + sum + ' lakh goes', '>Amount'], [...L.map((x) => h('tr', {}, td([x.name, x.note ? h('span', {class: 'sm'}, x.note) : null]), td('₹' + +x.lakh + ' lakh', 1))), h('tr', {class: 'mi-tot'}, td(h('b', {}, 'Total')), td(h('b', {}, '₹' + sum + ' lakh'), 1))]); }));
 
 /* ---------- summary ---------- */
 draw('cmp', DO, (el, ...r) => { const d = D3(...r); return T(['Way to sell', '>Year 1 profit or loss', '>Year 5 profit or loss', '>Your ' + START() + ' after 5 years'], [['o1', 'Marketplace only'], ['web', 'Own website only'], ['o2', 'Own website + Flipkart']].map(([id, n]) => { const y = story(years(d, id)); return h('tr', {class: id === 'o1' ? 'mi-hi' : null}, td(id === 'web' ? h('b', {}, n) : h('button', {type: 'button', class: 'link', 'data-nav': id}, n)), td(col(y[0].p, lk(y[0].p)), 1), td(col(y[4].p, lk(y[4].p)), 1), td(h('b', {}, lk(y[4].m)), 1)); }), 'mi-story'); });
@@ -197,7 +197,7 @@ function kinds(id) { if (!id) return null; const seen = new Set(); document.quer
 /* ---------- navigation ---------- */
 const PAGES = ['summary', 'check', 'scope', 'study', 'plan', 'o1', 'o2', 'o3'];
 const MORE = document.querySelector('.mi-bot [data-more]');
-function show(id, first) { S.page = id; PAGES.forEach((p) => document.querySelectorAll('.mi-page[id="' + p + '"]').forEach((e) => { e.hidden = p !== id; }));
+function show(id, first) { S.page = id; const edit = document.getElementById('edit-link'); if (edit) edit.hidden = id === 'summary'; PAGES.forEach((p) => document.querySelectorAll('.mi-page[id="' + p + '"]').forEach((e) => { e.hidden = p !== id; }));
   let main = false; document.querySelectorAll('.mi-nav [data-nav], .mi-bot [data-nav]').forEach((b) => { if (b.dataset.nav === id) { b.setAttribute('aria-current', 'page'); main ||= !!b.closest('.mi-bot'); } else b.removeAttribute('aria-current'); });
   if (MORE) { if (main) MORE.removeAttribute('aria-current'); else MORE.setAttribute('aria-current', 'page'); }
   if (!first) { if (dash.setLink) dash.setLink(id); window.scrollTo({top: 0, behavior: 'instant'}); } }
