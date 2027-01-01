@@ -40,7 +40,7 @@ function bars(y) { const v = y.map((x) => x.profit), hi = Math.max(0, ...v), lo 
 const P30 = ['p_range', 'm_fees', 'plan_inputs'];
 draw('homeYears', P30, (el, p, f) => { const q = fresh(), r = run(p, f, q), z = run(p, f, same(q));
   return [h('div', {class: 'mi-exp'}, bars(r.years), h('div', {}, h('p', {class: 'mi-sum'}, 'Put in ₹' + q.money + ' lakh. After three years you have about ', h('b', {class: r.total < 0 ? 'mi-neg' : 'mi-pos'}, big(r.have[2])), '.'),
-    h('p', {class: 'mi-pill say', 'data-m': 'bad'}, 'If making, adverts and returns stay as in year 1, ' + (z.have[2] < 0 ? 'the money is gone' : 'you have about ' + big(z.have[2])) + (z.out ? ', and cash runs out in month ' + z.out : '') + '.'))), h('h3', {class: 'mi-gap mi-h3'}, 'The numbers we guessed'), numbers(p, f, q)]; });
+    h('p', {class: 'mi-pill say', 'data-m': 'bad'}, 'If making, adverts and returns stay as in year 1, ' + (z.out ? 'your bank balance reaches zero in month ' + z.out : 'you have about ' + big(z.have[2])) + '.'))), h('h3', {class: 'mi-gap mi-h3'}, 'The numbers we guessed'), numbers(p, f, q)]; });
 draw('plYears', P30, (el, p, f) => bars(run(p, f, now()).years));
 
 draw('scThree', ['p_range', 'm_fees'], (el, p, f) => h('div', {class: 'mi-shirt mi-three'}, topFive(p).map((x) => { const v = cuts(p, f, x), [svg] = garment(x, v, false); return h('button', {type: 'button', 'data-nav': 'study', on: {click: () => { M.k = x.name; M.site = 'Flipkart'; }}}, svg, h('span', {class: 'nm'}, short(x) + ', ' + rs(v.price)), h('span', {class: 'am ' + (v.left < 0 ? 'mi-neg' : 'mi-pos')}, sg(v.left))); })));
