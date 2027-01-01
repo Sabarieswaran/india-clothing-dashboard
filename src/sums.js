@@ -44,17 +44,23 @@ export function fiveYears(A, avg) {
   return {rows, out: out < 0 ? null : out + 1, total, years: [0, 1, 2, 3, 4].map((y) => { const e = rows[y * 12 + 11]; return {y: y + 1, day: sum(y, 'kept') / 365, sales: sum(y, 'sales'), profit: sum(y, 'profit') + (y ? 0 : start), cash: e.cash, stock: e.stock, owed: e.owed, parts: {make: sum(y, 'make'), sell: sum(y, 'sell'), ads: sum(y, 'ads'), gst: sum(y, 'gst') + (y ? 0 : -start - A.o1_setup), fixed: sum(y, 'fixed') + sum(y, 'pack'), setup: y ? 0 : A.o1_setup}}; })};
 }
 
-/* The 36-month plan. o.items = [{w, price or at(fee row), make, ret, big}], o.sites = [[share, fee row]]. */
-export function plan(A, o) {
-  const avg = (y) => average(A, o.items.flatMap((x) => o.sites.filter(([s]) => s > 0).map(([s, f]) => [x.w * s, f, {price: x.at ? x.at(f) : x.price, make: x.make * o.make[y], ret: Math.max(3, x.ret + +f.extra - o.retCut[y]), adv: o.ads[y], big: x.big}]))), Y = [0, 1, 2].map(avg), rows = [];
-  let cash = o.money - o.setup, stock = 0, owed = 0, total = -o.setup; const ramp = [A.plan_ramp1 / 100, A.plan_ramp2 / 100];
-  const orders = (m) => { let n = 0; for (let a = 0; a <= m; a++) n += (o.styles(a) - (a ? o.styles(a - 1) : 0)) * o.per * (ramp[m - a] ?? 1); return n; };
+/* What a month costs besides the clothes: the running cost, one more helper for each batch of orders, and a manager. */
+export const bills = (A, fixed, n) => fixed + Math.max(0, Math.ceil(n / A.plan_pack_each) - 1) * A.helper_pay + (n > A.plan_manager_at ? A.plan_manager : 0);
+
+/* Month by month for three years, led by pieces sold (orders the customer keeps). Money from sales buys the next clothes.
+   o.sold(m), o.ads(m) and o.ret(m) are for month m, from 0. o.make is the rise for each year. Clothes are counted at making cost with GST. */
+export function grow(A, o) {
+  const memo = {}, avg = (m) => { const y = Math.min(2, Math.floor(m / 12)), ad = o.ads(m), cut = o.ret(m), k = y + '|' + ad + '|' + cut; return memo[k] ||= average(A, o.items.flatMap((x) => o.sites.filter(([s]) => s > 0).map(([s, f]) => [x.w * s, f, {price: x.at(f), make: x.make * o.make[y], ret: Math.max(3, x.ret + +f.extra - cut), adv: ad, big: x.big}]))); };
+  const G = 1 + A.gst / 100, SG = 1 + A.service_gst / 100;
+  /* Value of the pieces on hand at the end of month m: enough for the next days of sale, and those travelling back. */
+  const hold = (m) => { const u = avg(m + 1), k = o.sold(m + 1), now = m < 0 ? 0 : o.sold(m) / avg(m).kept * (1 - avg(m).kept) * A.days_out / 30; return (k * o.days / 30 + now) * u.make / u.kept * G; };
+  let stock = hold(-1), total = -o.setup, owing = stock * o.credit / 30; const rows = [], open = {cash: o.money - o.setup - stock + owing, stock, owing, pieces: stock / G / (avg(0).make / avg(0).kept)};
   for (let m = 0; m < 36; m++) {
-    const y = Math.floor(m / 12), a = Y[y], n = orders(m), nx = Y[Math.min(2, Math.floor((m + 1) / 12))], fixed = o.fixed + Math.max(0, Math.ceil(n / A.plan_pack_each) - 1) * A.helper_pay + (n > A.plan_manager_at ? A.plan_manager : 0), left = n * a.left, profit = left - fixed;
-    const pieces = m < 3 ? A.plan_first_lot * o.styles(0) : A.plan_low_lot * o.styles(m), want = Math.max(orders(m + 1) * A.plan_stock_days / 30 * nx.make, pieces * nx.make / nx.kept), wantOwed = n * a.sale * A.pay_days / 30;
-    cash += profit - (want - stock) - (wantOwed - owed); stock = want; owed = wantOwed; total += profit;
-    rows.push({m, y, n, sales: n * a.sale, ads: n * a.ads, make: n * a.make, fixed, left, profit: m ? profit : profit - o.setup, cash, stock, owed, total});
+    const u = avg(m), pieces = o.sold(m), n = pieces / u.kept, fixed = bills(A, o.fixed, n), left = n * u.left, profit = left - fixed - (m ? 0 : o.setup), next = hold(m), used = n * (u.make + u.waste) * G, buy = Math.max(0, next - stock + used), owed = n * (u.sales - SG * u.sell) * A.pay_days / 30;
+    stock = stock - used + buy; total += left - fixed; owing = buy * o.credit / 30;
+    rows.push({m, y: Math.floor(m / 12), pieces, n, sales: n * u.sale, ads: n * u.ads, make: n * u.make, fixed, left, profit, buy: buy / G, made: buy / G / (u.make / u.kept), stock, owed, owing, total, cash: o.money + total - stock - owed + owing, rate: o.ads(m), per: left / pieces});
   }
-  const years = [0, 1, 2].map((y) => { const r = rows.filter((x) => x.y === y), s = (k) => r.reduce((t, x) => t + x[k], 0); return {orders: s('n'), sales: s('sales'), ads: s('ads'), make: s('make'), fixed: s('fixed'), left: s('left'), profit: s('profit'), cash: r[11].cash, stock: r[11].stock, owed: r[11].owed, per: s('left') / s('n')}; });
-  return {rows, years, total, low: rows.reduce((a, b) => b.cash < a.cash ? b : a), out: rows.findIndex((r) => r.cash < 0) + 1 || null};
+  const years = [0, 1, 2].map((y) => { const r = rows.filter((x) => x.y === y), s = (k) => r.reduce((t, x) => t + x[k], 0), e = r[11]; return {pieces: s('pieces'), orders: s('n'), made: s('made') + (y ? 0 : open.pieces), sales: s('sales'), ads: s('ads'), make: s('make'), fixed: s('fixed'), left: s('left'), profit: s('profit'), cash: e.cash, stock: e.stock, owed: e.owed, owing: e.owing}; });
+  const low = rows.reduce((a, b) => b.cash < a.cash ? b : a, {...open, m: -1, owed: 0, total: -o.setup});
+  return {rows, years, total, open, low, out: open.cash < 0 ? 0 : rows.findIndex((r) => r.cash < 0) + 1 || null};
 }
