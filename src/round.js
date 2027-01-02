@@ -1,8 +1,6 @@
 // The money going round, one month at a time, top to bottom: what the bank has, what sales bring, what you spend, what is left for the next month. Every amount comes from grow() in sums.js.
-import {h, draw, rs, n0, A} from './app.js';
-import {run, now, slider, lakh, big, P30, carries, sell} from './market.js';
-/* The cards use whole thousands, and the largest cost takes the rounding, so every sum a reader checks is exact. */
-const K = (v) => Math.round(v / 1e3) * 1e3, kk = (v) => { const a = Math.abs(v); return a >= 1e7 ? '₹' + (a / 1e7).toFixed(2) + ' crore' : a >= 1e5 ? '₹' + (a / 1e5).toFixed(2) + ' lakh' : rs(a); };
+import {h, draw, rs, n0} from './app.js';
+import {run, now, slider, lakh, big, P30, carries, sell, K, kk, paidCloth, newPieces} from './market.js';
 const lk = (v) => Math.abs(v) < 1e5 ? rs(Math.round(v / 100) * 100) : big(v), still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seen = new Set(); let month = 0, timer = null; const stop = () => { clearInterval(timer); timer = null; };
 /* Numbers run up or down to the new amount. */
@@ -10,7 +8,7 @@ const runTo = (from, to, put) => { if (still() || document.hidden) return put(to
 
 draw('plFlow', P30, (el, p, f) => { const playing = !!timer; stop(); const q = now(), r = run(p, f, q), O = r.open, site = q.amz ? 'Marketplaces' : 'Flipkart', put = q.money * 1e5;
   /* Step 0 is before month 1: the only time new money goes in. */
-  const S = [{start: 0, got: put, cloth: O.stock - O.owing, ads: 0, other: q.setup, end: O.cash, pieces: 0, paid: 0, cut: 0, wait: 0}, ...r.rows.map((x) => ({...x.bank, end: x.cash, pieces: x.pieces, makes: x.buy > 0 ? x.made * x.bank.cloth / (x.buy * (1 + A.gst / 100)) : 0, paid: x.paid, wait: x.owed}))];
+  const S = [{start: 0, got: put, cloth: O.stock - O.owing, ads: 0, other: q.setup, end: O.cash, pieces: 0, paid: 0, cut: 0, wait: 0}, ...r.rows.map((x) => ({...x.bank, end: x.cash, pieces: x.pieces, makes: newPieces(x), paid: x.paid, wait: x.owed}))];
   const hi = Math.max(...S.map((x) => x.end), 1), lo = Math.min(0, ...S.map((x) => x.end));
   /* Four cards, one under the other. Money in and money out open to show what is inside them. */
   const put1 = (e, t) => { if (e.textContent !== t) e.textContent = t; }, card = (c, open) => { const t = h('b', {}), u = h('span', {class: 'sm'}), v = h('b', {class: 'v'}), list = open ? h('dl', {class: 'in'}) : null, head = [h('span', {class: 'n'}, t, u), h('span', {class: 'r'}, v, open ? h('span', {class: 'see'}) : null)];
@@ -21,7 +19,7 @@ draw('plFlow', P30, (el, p, f) => { const playing = !!timer; stop(); const q = n
   const bars = S.map((x, i) => h('button', {type: 'button', tabindex: '-1', 'aria-hidden': 'true', class: x.end < 0 ? 'low' : null, on: {click: () => { stop(); word(); to(i); }}}, h('i', {style: 'height:' + Math.max(2, Math.abs(x.end) / (hi - lo) * 100) + '%;bottom:' + (x.end < 0 ? (x.end - lo) : -lo) / (hi - lo) * 100 + '%'})));
   let shown = O.cash, halt = () => {};
   const show = (i) => { const fwd = i === month + 1; month = i; const y = S[i], first = !i, x = {...y}, was = {wait: first ? 0 : K(S[i - 1].wait)}; for (const k of ['start', 'got', 'end', 'ads', 'other', 'pack', 'fixed', 'paid', 'wait']) x[k] = K(y[k] || 0);
-    const N = y.makes >= 5 ? 'about ' + n0(Math.round(y.makes / 10) * 10) + ' pieces' : '', short = y.end < 0, spent = x.start + x.got - x.end, tax = first ? 0 : K(y.other - y.pack - y.fixed); x.cloth = spent - x.ads - (first ? x.other : x.pack + x.fixed + tax); x.cut = x.paid - x.wait + was.wait - x.got;
+    const N = y.makes >= 5 ? 'about ' + n0(Math.round(y.makes / 10) * 10) + ' pieces' : '', short = y.end < 0, spent = x.start + x.got - x.end, tax = first ? 0 : K(y.other - y.pack - y.fixed); x.cloth = paidCloth(y); x.cut = x.paid - x.wait + was.wait - x.got;
     head.textContent = first ? 'Before month 1' : 'Month ' + i; C.start.g.hidden = pipes[0].hidden = first; flow.classList.toggle('first', first);
     C.start.set(x.start < 0 ? 'Bank is short by' : 'In your bank', first ? '' : i === 1 ? 'At the start of month 1' : 'Left from month ' + (i - 1), kk(Math.abs(x.start))); C.start.g.classList.toggle('short', x.start < 0);
     C.got.set(first ? 'You put in' : 'Money from sales', first ? 'Only this one time' : site + (q.amz ? ' pay' : ' pays') + ' this into your bank', '+ ' + kk(x.got));
