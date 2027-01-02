@@ -1,7 +1,7 @@
 // Products page: the cloth, colours and designs for each product. Everything written here is in the database; only the drawings are code.
 import {h, draw, redo} from './app.js';
 import {SHAPE, s} from './home.js';
-const KINDS = [['crew', 'Crew neck'], ['polo', 'Polo'], ['track', 'Track pants']], WHEN = {first: 'Make first', next: 'Next', later: 'Later'}, D = {product: 'crew', colour: {}};
+const KINDS = [['crew', 'Crew neck'], ['polo', 'Polo'], ['zip', 'Zip-neck']], WHEN = {first: 'Make first', next: 'Next', later: 'Later'}, D = {product: 'crew', colour: {}};
 const YOKE = 'M0 0H200V96L154 66Q100 84 46 66L0 96Z';
 /* What each design adds on top of the plain garment. a is the main colour, b the second one. */
 const ADD = {
@@ -9,12 +9,13 @@ const ADD = {
   texture: (b) => Array.from({length: 19}, (_, r) => s('path', {d: 'M0 ' + (18 + r * 11) + 'H200', stroke: b, 'stroke-width': 3, 'stroke-dasharray': '3 8', 'stroke-dashoffset': r % 2 ? 5.5 : 0, 'stroke-linecap': 'round', opacity: .55})),
   print: (b) => [0, 1, 2, 3].map((k) => s('path', {d: 'M' + (116 + k * 9) + ' 204L' + (122 + k * 9) + ' ' + (182 - k * 5), stroke: b, 'stroke-width': 4, 'stroke-linecap': 'round'})),
   tip: (b) => [s('path', {d: 'M66 10L82 42L100 26L118 42L134 10', fill: 'none', stroke: b, 'stroke-width': 5}), s('path', {d: 'M8 56L33 89M192 56L167 89', stroke: b, 'stroke-width': 5})],
+  zip: (b) => [s('path', {d: 'M100 14V82', stroke: b, 'stroke-width': 4}), s('path', {d: 'M100 24V36', stroke: b, 'stroke-width': 7, 'stroke-linecap': 'round'})],
   pocket: (b) => [s('path', {d: 'M50 44L66 92M150 44L134 92', stroke: b, 'stroke-width': 3, 'stroke-linecap': 'round'})],
   side: (b) => [s('path', {d: 'M59 25L52 72L45 219M141 25L148 72L155 219', fill: 'none', stroke: b, 'stroke-width': 5})]
 };
 let made = 0;
 function picture(x, c) { const id = 'ds' + ++made, [edge, seam] = SHAPE[x.product];
-  return s('svg', {viewBox: '-4 2 208 228', role: 'img', 'aria-label': x.name + ' in ' + c.name.toLowerCase()}, s('defs', {}, s('clipPath', {id}, s('path', {d: edge}))), s('path', {d: edge, fill: c.hex}), s('g', {'clip-path': 'url(#' + id + ')'}, ...ADD[x.draw](c.second)), s('path', {d: seam, class: 'sm1'}), s('path', {d: edge, class: 'ed'})); }
+  return s('svg', {viewBox: '-4 2 208 228', role: 'img', 'aria-label': x.name + ' in ' + c.name.toLowerCase()}, s('defs', {}, s('clipPath', {id}, s('path', {d: edge}))), s('path', {d: edge, fill: c.hex}), s('g', {'clip-path': 'url(#' + id + ')'}, ...ADD[x.draw](c.second), ...(x.product === 'zip' && x.draw !== 'zip' ? ADD.zip(x.draw === 'shoulder' ? c.hex : c.second) : [])), s('path', {d: seam, class: 'sm1'}), s('path', {d: edge, class: 'ed'})); }
 const dot = (x) => h('i', {style: 'background:linear-gradient(135deg,' + x.hex + ' 62%,' + x.second + ' 62%)'});
 const again = (key) => { redo('scLook'); document.querySelector('[data-ds="' + key + '"]')?.focus({preventScroll: true}); };
 draw('scLook', ['mk_colour', 'mk_design', 'rv_cloth_ask'], (el, colours, designs, cloth) => { const mine = (x) => x.product === D.product, C = colours.filter(mine), now = C.find((x) => x.name === D.colour[D.product]) || C[0], a = cloth.find(mine);

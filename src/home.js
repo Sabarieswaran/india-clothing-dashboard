@@ -9,9 +9,10 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const SHAPE = {
   crew: ['M70 14C80 32 120 32 130 14L152 21L196 60L171 93L154 80V218Q100 225 46 218V80L29 93L4 60L48 21Z', 'M62 17C76 43 124 43 138 17M46 80C48 62 49 50 52 40M154 80C152 62 151 50 148 40'],
   polo: ['M66 10L100 26L134 10L152 21L196 60L171 93L154 80V218Q100 225 46 218V80L29 93L4 60L48 21Z', 'M66 10L82 42L100 26L118 42L134 10M92 34V84H108V34M46 80C48 62 49 50 52 40M154 80C152 62 151 50 148 40M100 52V52.1M100 68V68.100'],
+  zip: ['M70 9Q100 18 130 9L133 16L152 21L196 60L171 93L154 80V218Q100 225 46 218V80L29 93L4 60L48 21L67 16Z', 'M67 16Q100 33 133 16M100 14V82M95 25V82Q100 88 105 82V25M46 80C48 62 49 50 52 40M154 80C152 62 151 50 148 40'],
   track: ['M54 10H146L153 70L160 219H113L100 100L87 219H40L47 70Z', 'M53 25H147M100 25V100M56 219L64 50M144 219L136 50']
 };
-const shapeOf = (x) => /pants/i.test(x.name) ? 'track' : /polo/i.test(x.name) ? 'polo' : 'crew', short = (x) => shapeOf(x) === 'track' ? 'Track pants' : shapeOf(x) === 'polo' ? 'Polo' : 'Crew neck';
+const shapeOf = (x) => /pants/i.test(x.name) ? 'track' : /zip.neck/i.test(x.name) ? 'zip' : /polo/i.test(x.name) ? 'polo' : 'crew', short = (x) => shapeOf(x) === 'track' ? 'Track pants' : shapeOf(x) === 'polo' ? 'Polo' : shapeOf(x) === 'zip' ? 'Zip-neck' : 'Crew neck';
 const PART = [['make', 'Making'], ['sell', 'Fees and delivery'], ['ad', 'Adverts'], ['gst', 'GST'], ['left', 'Yours']], TOP = 10, LONG = 210;
 const cuts = (p, f, x) => { const i = siteAt(x, fee(f, 'Flipkart')); return split(lines(order(A, fee(f, 'Flipkart'), i)), i.price); };
 let made = 0;
