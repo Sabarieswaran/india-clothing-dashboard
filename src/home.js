@@ -3,9 +3,10 @@ import {h, draw, redo, rs, n0, pill, fee, siteAt, topFive, split, lines, A} from
 import {order} from './sums.js';
 import {M, big, sg, fresh, run, numbers, lakh, bad, endOf} from './market.js';
 const NS = 'http://www.w3.org/2000/svg', s = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const x in a) if (a[x] != null) e.setAttribute(x, a[x]); e.append(...k); return e; };
+export {s};
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Shapes are drawn in a 200 by 226 box. Each has an outline, seams, and the part of its height that the bands fill. */
-const SHAPE = {
+export const SHAPE = {
   crew: ['M70 14C80 32 120 32 130 14L152 21L196 60L171 93L154 80V218Q100 225 46 218V80L29 93L4 60L48 21Z', 'M62 17C76 43 124 43 138 17M46 80C48 62 49 50 52 40M154 80C152 62 151 50 148 40'],
   polo: ['M66 10L100 26L134 10L152 21L196 60L171 93L154 80V218Q100 225 46 218V80L29 93L4 60L48 21Z', 'M66 10L82 42L100 26L118 42L134 10M92 34V84H108V34M46 80C48 62 49 50 52 40M154 80C152 62 151 50 148 40M100 52V52.1M100 68V68.100'],
   track: ['M54 10H146L153 70L160 219H113L100 100L87 219H40L47 70Z', 'M53 25H147M100 25V100M56 219L64 50M144 219L136 50']
