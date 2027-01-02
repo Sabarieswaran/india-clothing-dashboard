@@ -1,5 +1,5 @@
 // The money going round, one month at a time, top to bottom: what the bank has, what sales bring, what you spend, what is left for the next month. Every amount comes from grow() in sums.js.
-import {h, draw, rs, n0} from './app.js';
+import {h, draw, rs, n0, A} from './app.js';
 import {run, now, slider, lakh, big, P30, carries, sell} from './market.js';
 /* The cards use whole thousands, and the largest cost takes the rounding, so every sum a reader checks is exact. */
 const K = (v) => Math.round(v / 1e3) * 1e3, kk = (v) => { const a = Math.abs(v); return a >= 1e7 ? '₹' + (a / 1e7).toFixed(2) + ' crore' : a >= 1e5 ? '₹' + (a / 1e5).toFixed(2) + ' lakh' : rs(a); };
@@ -10,7 +10,7 @@ const runTo = (from, to, put) => { if (still() || document.hidden) return put(to
 
 draw('plFlow', P30, (el, p, f) => { const playing = !!timer; stop(); const q = now(), r = run(p, f, q), O = r.open, site = q.amz ? 'Marketplaces' : 'Flipkart', put = q.money * 1e5;
   /* Step 0 is before month 1: the only time new money goes in. */
-  const S = [{start: 0, got: put, cloth: O.stock - O.owing, ads: 0, other: q.setup, end: O.cash, pieces: 0, paid: 0, cut: 0, wait: 0}, ...r.rows.map((x) => ({...x.bank, end: x.cash, pieces: x.pieces, paid: x.paid, wait: x.owed}))];
+  const S = [{start: 0, got: put, cloth: O.stock - O.owing, ads: 0, other: q.setup, end: O.cash, pieces: 0, paid: 0, cut: 0, wait: 0}, ...r.rows.map((x) => ({...x.bank, end: x.cash, pieces: x.pieces, makes: x.buy > 0 ? x.made * x.bank.cloth / (x.buy * (1 + A.gst / 100)) : 0, paid: x.paid, wait: x.owed}))];
   const hi = Math.max(...S.map((x) => x.end), 1), lo = Math.min(0, ...S.map((x) => x.end));
   /* Four cards, one under the other. Money in and money out open to show what is inside them. */
   const put1 = (e, t) => { if (e.textContent !== t) e.textContent = t; }, card = (c, open) => { const t = h('b', {}), u = h('span', {class: 'sm'}), v = h('b', {class: 'v'}), list = open ? h('dl', {class: 'in'}) : null, head = [h('span', {class: 'n'}, t, u), h('span', {class: 'r'}, v, open ? h('span', {class: 'see'}) : null)];
@@ -21,14 +21,14 @@ draw('plFlow', P30, (el, p, f) => { const playing = !!timer; stop(); const q = n
   const bars = S.map((x, i) => h('button', {type: 'button', tabindex: '-1', 'aria-hidden': 'true', class: x.end < 0 ? 'low' : null, on: {click: () => { stop(); word(); to(i); }}}, h('i', {style: 'height:' + Math.max(2, Math.abs(x.end) / (hi - lo) * 100) + '%;bottom:' + (x.end < 0 ? (x.end - lo) : -lo) / (hi - lo) * 100 + '%'})));
   let shown = O.cash, halt = () => {};
   const show = (i) => { const fwd = i === month + 1; month = i; const y = S[i], first = !i, x = {...y}, was = {wait: first ? 0 : K(S[i - 1].wait)}; for (const k of ['start', 'got', 'end', 'ads', 'other', 'pack', 'fixed', 'paid', 'wait']) x[k] = K(y[k] || 0);
-    const short = y.end < 0, spent = x.start + x.got - x.end, tax = first ? 0 : K(y.other - y.pack - y.fixed); x.cloth = spent - x.ads - (first ? x.other : x.pack + x.fixed + tax); x.cut = x.paid - x.wait + was.wait - x.got;
+    const N = y.makes >= 5 ? 'about ' + n0(Math.round(y.makes / 10) * 10) + ' pieces' : '', short = y.end < 0, spent = x.start + x.got - x.end, tax = first ? 0 : K(y.other - y.pack - y.fixed); x.cloth = spent - x.ads - (first ? x.other : x.pack + x.fixed + tax); x.cut = x.paid - x.wait + was.wait - x.got;
     head.textContent = first ? 'Before month 1' : 'Month ' + i; C.start.g.hidden = pipes[0].hidden = first; flow.classList.toggle('first', first);
     C.start.set(x.start < 0 ? 'Bank is short by' : 'In your bank', first ? '' : i === 1 ? 'At the start of month 1' : 'Left from month ' + (i - 1), kk(Math.abs(x.start))); C.start.g.classList.toggle('short', x.start < 0);
     C.got.set(first ? 'You put in' : 'Money from sales', first ? 'Only this one time' : site + (q.amz ? ' pay' : ' pays') + ' this into your bank', '+ ' + kk(x.got));
-    C.out.set('You spend', first ? 'First clothes and set-up' : 'Clothes, adverts and bills', '− ' + kk(spent));
+    C.out.set('You spend', first ? 'First clothes and set-up' : (N ? 'Clothes (' + N + '), adverts and bills' : 'Clothes, adverts and bills'), '− ' + kk(spent));
     if (first) rows(C.got.list, [['Your own money', kk(x.got)], ['After this', 'No new money']]);
     else rows(C.got.list, [['Customers paid for ' + n0(x.pieces) + ' pieces', kk(x.paid)], [site + ' cut' + (q.amz ? '' : 's') + ' fees, delivery and returns', '− ' + kk(x.cut)], ['Still to come, paid next month', '− ' + kk(x.wait)], was.wait ? ['Came late, from last month’s sales', '+ ' + kk(was.wait)] : null, ['Reached your bank', kk(x.got), true]]);
-    rows(C.out.list, first ? [['Fabric and stitching, about ' + n0(Math.round(O.pieces / 10) * 10) + ' pieces', kk(x.cloth)], ['Set-up', kk(x.other)], ['You spend', kk(spent), true]] : [['Fabric and stitching, for the next sales', kk(x.cloth)], ['Adverts', kk(x.ads)], ['Helper, space and accounts', kk(x.fixed)], ['Packing', kk(x.pack)], !tax ? null : [tax > 0 ? 'GST to the government' : 'GST you get back', (tax < 0 ? '− ' : '') + kk(Math.abs(tax))], ['You spend', kk(spent), true]]);
+    rows(C.out.list, first ? [['Fabric and stitching (about ' + n0(Math.round(O.pieces / 10) * 10) + ' pieces, to sell from month 1)', kk(x.cloth)], ['Set-up', kk(x.other)], ['You spend', kk(spent), true]] : [['Fabric and stitching' + (N ? ' (' + N + ', to sell from month ' + (i + 1) + ')' : ''), kk(x.cloth)], ['Adverts', kk(x.ads)], ['Helper, space and accounts', kk(x.fixed)], ['Packing', kk(x.pack)], !tax ? null : [tax > 0 ? 'GST to the government' : 'GST you get back', (tax < 0 ? '− ' : '') + kk(Math.abs(tax))], ['You spend', kk(spent), true]]);
     C.end.g.classList.toggle('short', short); C.end.set(short ? 'Bank is short by' : 'Left in your bank', first ? 'Before month 1 begins' : 'At the end of month ' + i, kk(Math.abs(shown))); halt(); halt = runTo(shown, x.end, (v) => { shown = v; C.end.v.textContent = kk(K(v)); });
     on.hidden = i >= 36; on.textContent = 'Month ' + (i + 1) + ' starts with this money';
     /* Going on one month: the money that was left moves up and becomes the new start, then each step follows. */
